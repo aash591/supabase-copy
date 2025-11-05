@@ -28,8 +28,8 @@ import { HomeIcon } from './HomeIcon'
 import { LocalVersionPopover } from './LocalVersionPopover'
 import MergeRequestButton from './MergeRequestButton'
 import { NotificationsPopoverV2 } from './NotificationsPopoverV2/NotificationsPopover'
-import { useSidebarManagerSnapshot } from 'state/sidebar-manager-state'
 import { AdvisorButton } from 'components/layouts/AppLayout/AdvisorButton'
+import { CommandMenuTriggerInput } from 'ui-patterns'
 
 const LayoutHeaderDivider = ({ className, ...props }: React.HTMLProps<HTMLSpanElement>) => (
   <span className={cn('text-border-stronger pr-2', className)} {...props}>
@@ -206,11 +206,20 @@ export const LayoutHeader = ({
           </div>
           <div className="flex items-center gap-x-2">
             {customHeaderComponents && customHeaderComponents}
-            {IS_PLATFORM ? (
+            {!IS_PLATFORM ? (
               <>
                 <FeedbackDropdown />
 
-                <div className="overflow-hidden flex items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <CommandMenuTriggerInput
+                    placeholder="Search..."
+                    className="hidden md:flex md:min-w-32 xl:min-w-32 rounded-full bg-transparent
+                    [&_.command-shortcut>div]:border-none
+                    [&_.command-shortcut>div]:pr-2
+                    [&_.command-shortcut>div]:bg-transparent
+                    [&_.command-shortcut>div]:text-foreground-lighter
+                  "
+                  />
                   <HelpPopover />
                   <NotificationsPopoverV2 />
                   <AnimatePresence initial={false}>
@@ -228,10 +237,19 @@ export const LayoutHeader = ({
             ) : (
               <>
                 <LocalVersionPopover />
-                <div className="overflow-hidden flex items-center gap-2">
+                <div className="flex items-center gap-2">
                   <AnimatePresence initial={false}>
                     {!!projectRef && (
                       <>
+                        <CommandMenuTriggerInput
+                          placeholder="Search..."
+                          className="hidden md:flex md:min-w-32 xl:min-w-32 rounded-full bg-transparent
+                            [&_.command-shortcut>div]:border-none
+                            [&_.command-shortcut>div]:pr-2
+                            [&_.command-shortcut>div]:bg-transparent
+                            [&_.command-shortcut>div]:text-foreground-lighter
+                          "
+                        />
                         <AdvisorButton />
                         <InlineEditorButton />
                         <AssistantButton />
