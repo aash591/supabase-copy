@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 
 import { auth } from 'lib/gotrue'
 import { profileKeys } from './keys'
-import { UseCustomMutationOptions } from 'types'
+import type { UseCustomMutationOptions } from 'types'
 
 const WHITELIST_ERRORS = ['Invalid TOTP code entered']
 
