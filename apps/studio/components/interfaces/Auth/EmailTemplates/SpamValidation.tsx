@@ -1,8 +1,7 @@
-import { Check, MailWarning } from 'lucide-react'
-
 import { Markdown } from 'components/interfaces/Markdown'
 import { ValidateSpamResponse } from 'data/auth/validate-spam-mutation'
-import { Separator, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'ui'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'ui'
+import { Admonition } from 'ui-patterns'
 
 interface SpamValidationProps {
   validationResult?: ValidateSpamResponse
@@ -14,52 +13,39 @@ interface SpamValidationProps {
 
 export const SpamValidation = ({ validationResult }: SpamValidationProps) => {
   const spamRules = (validationResult?.rules ?? []).filter((rule) => rule.score >= 0)
-  const hasSpamWarning = spamRules.length > 0
 
   return (
-    <div className="flex items-start gap-2">
-      <div className="mt-0.5">
-        {hasSpamWarning ? (
-          <MailWarning size={16} strokeWidth={1.5} className="text-warning" />
-        ) : (
-          <Check size={16} strokeWidth={1.5} className="text-brand" />
-        )}
-      </div>
-      <div className="flex flex-col gap-2">
-        <h5>
-          {hasSpamWarning
-            ? 'Email has a high probability of being marked as spam - review issues below to improve deliverability.'
-            : 'Email content is unlikely to be marked as spam'}
-        </h5>
-        {hasSpamWarning && (
-          <>
-            <div className="flex flex-col gap-y-3">
-              <Table>
-                <TableHeader className="font-mono uppercase text-xs [&_th]:h-auto [&_th]:py-2">
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead className="pl-0">Warning</TableHead>
-                    <TableHead className="pr-0">Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {spamRules.map((rule) => (
-                    <TableRow key={rule.name} className="hover:bg-transparent">
-                      <TableCell className="pl-0 font-mono text-xs text-foreground">
-                        {rule.name}
-                      </TableCell>
-                      <TableCell className="pr-0">{rule.desc}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-            <Separator />
-            <Markdown
-              className="!max-w-none text-foreground-muted text-xs [&_a]:text-foreground-lighter mt-2"
-              content="Spam validation is powered by [SpamAssassin](https://spamassassin.apache.org/doc.html). Full list of all available warnings can be found [here](https://gist.github.com/ychaouche/a2faff159c2a1fea16019156972c7f8b)."
-            />
-          </>
-        )}
+    <div className="flex flex-col gap-2 py-2">
+      <Admonition
+        type="destructive"
+        title="Issues to resolve"
+        description="This email is likely to be marked as spam by email servers. Please resolve the below issues before saving."
+        className="bg-destructive-300/50 dark:bg-destructive-200 border-destructive-400"
+      />
+
+      <div className="flex flex-col gap-1">
+        <div className="w-full border rounded-md overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Warning</TableHead>
+                <TableHead>Description</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {spamRules.map((rule) => (
+                <TableRow key={rule.name}>
+                  <TableCell className="font-mono">{rule.name}</TableCell>
+                  <TableCell>{rule.desc}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+        <Markdown
+          className="!max-w-none text-foreground-lighter text-xs mt-2"
+          content="Spam validation is powered by [SpamAssassin](https://spamassassin.apache.org/doc.html). Full list of all available warnings can be found [here](https://gist.github.com/ychaouche/a2faff159c2a1fea16019156972c7f8b)."
+        />
       </div>
     </div>
   )
